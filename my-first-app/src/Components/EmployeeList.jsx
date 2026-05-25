@@ -3,13 +3,15 @@ import { useState, useEffect } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { toast } from 'react-toastify';
 
+const API_BASE_URL = "http://localhost:9090";
+
 function EmployeeList() {
   const [users, setUsers] = useState([]);
   const navigate = useNavigate();
 
   async function getALLUsers() {
     try {
-      const response = await axios.get("http://localhost:8080/emp/allusers");
+      const response = await axios.get(`${API_BASE_URL}/emp/allusers`);
       setUsers(response.data);
     } catch (error) {
       toast.error("Failed to fetch employees list");
@@ -21,7 +23,7 @@ function EmployeeList() {
       return;
     }
     try {
-      await axios.delete(`http://localhost:8080/emp/delete/${id}`);
+      await axios.delete(`${API_BASE_URL}/emp/delete/${id}`);
       toast.success("Employee deleted successfully");
       getALLUsers();
     } catch (error) {

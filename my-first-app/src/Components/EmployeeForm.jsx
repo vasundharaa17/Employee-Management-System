@@ -3,6 +3,8 @@ import { useState, useEffect } from 'react';
 import { useNavigate, useParams } from 'react-router-dom';
 import { toast } from 'react-toastify';
 
+const API_BASE_URL = "http://localhost:9090";
+
 function EmployeeForm() {
   const { id } = useParams();
   const navigate = useNavigate();
@@ -14,7 +16,7 @@ function EmployeeForm() {
 
   useEffect(() => {
     if (isEdit) {
-      axios.get(`http://localhost:8080/emp/get/${id}`)
+      axios.get(`${API_BASE_URL}/emp/get/${id}`)
         .then(response => {
           if (response.data) {
             setName(response.data.name);
@@ -42,10 +44,10 @@ function EmployeeForm() {
 
     try {
       if (isEdit) {
-        await axios.put(`http://localhost:8080/emp/update/${id}`, empDetails);
+        await axios.put(`${API_BASE_URL}/emp/update/${id}`, empDetails);
         toast.success("Details Updated Successfully");
       } else {
-        await axios.post("http://localhost:8080/emp/add", empDetails);
+        await axios.post(`${API_BASE_URL}/emp/add`, empDetails);
         toast.success("Details Sent Successfully");
       }
       navigate("/");

@@ -3,6 +3,8 @@ import { useState } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { toast } from 'react-toastify';
 
+const API_BASE_URL = "http://localhost:9090";
+
 function EmployeeSearch() {
   const [searchId, setSearchId] = useState("");
   const [searchedUser, setSearchedUser] = useState(null);
@@ -14,7 +16,7 @@ function EmployeeSearch() {
       return;
     }
     try {
-      const response = await axios.get(`http://localhost:8080/emp/get/${searchId}`);
+      const response = await axios.get(`${API_BASE_URL}/emp/get/${searchId}`);
       if (response.data) {
         setSearchedUser(response.data);
         toast.success("Employee found");
@@ -33,7 +35,7 @@ function EmployeeSearch() {
       return;
     }
     try {
-      await axios.delete(`http://localhost:8080/emp/delete/${id}`);
+      await axios.delete(`${API_BASE_URL}/emp/delete/${id}`);
       toast.success("Employee deleted successfully");
       setSearchedUser(null);
     } catch (error) {
